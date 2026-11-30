@@ -11,7 +11,7 @@ Each write-up's raw data (sessions, transcripts, scripts as run and model
 outputs) is in the ignored `data/experiments/<name>/`, named after the
 write-up. None of it is in Git.
 
-Last updated 2026-11-27.
+Last updated 2026-11-30.
 
 ## Contents
 
@@ -25,6 +25,11 @@ Last updated 2026-11-27.
   Sol's shorthand before designing a harder long-run task.
 - [evidence.md](evidence.md) — provisional observational figures from the
   2,920-handoff Sol corpus, grouped by claim.
+- **Case logs:**
+  - [daydream-intent-drift.md](daydream-intent-drift.md) — a real mission with
+    active rewriting and policy persistence; the operator's intent-loss
+    hypothesis, its evidence limits, an overconstrained smoke test, and a
+    native-context reflection that retained the reviewed policy.
 - **Completed experiments:**
   - [forked-rewriter.md](forked-rewriter.md) — offline and live Pi validation
     of a forked Analysis-Mode handoff rewriter (`v1`–`v4` prompt comparison,
@@ -54,6 +59,11 @@ harness can do about it on a machine where Sol holds every role.
 ## The model
 
 We think the decay is a chain. Each link is a separate claim with its own test.
+Shorthand is a suspected tell of the broader failure to carry intent forward,
+not an established cause of that failure. A readable local ask can still lose
+its strategic purpose; the [intent-drift case log](daydream-intent-drift.md)
+records that concern without claiming handoffs caused the observed policy
+persistence or that rewriting's strategic effectiveness was established.
 
 | | Claim | Evidence so far |
 |---|---|---|
@@ -62,8 +72,8 @@ We think the decay is a chain. Each link is a separate claim with its own test.
 | **C** | **Persistence.** Once a thread has written shorthand it keeps writing it, and clean input does not pull it back. | Observational, strong. |
 | **D** | **Mode.** The habit belongs to messaging mid-work. The same agent writes plainly when it answers or is asked a direct question. | Observational, strong for final reports. Pilot support in [forked-rewriter.md](forked-rewriter.md) (`12/12` on both `6.1-sol` and `6.2-sol`). |
 | **E** | **Reader.** The sender writes for a copy of itself: it assumes the reader knows its private labels, and still restates state the reader could look up. | Mixed: [S2](s1-s2-cold-writing.md) showed zero audience adaptation in fresh context; [S3](s3-reading-test.md) confirmed `3.1–5.2` undecodable private references per message even after plain rewrites. |
-| **F** | **Harm.** The shorthand buries the intent, and over a long run the task drifts. | First direct evidence in [S3](s3-reading-test.md): on hard `[unclear:]` handoffs, plain rewrites cut errors for both Sol (`1.90 → 1.40`, `5–2`) and Opus (`2.10 → 1.70`, `8–2`). Long-run drift (`L4`) untested. |
-| **G** | **Remedies.** A rebuke at the moment of writing resets a thread. Rewriting flagged messages before they are sent stops the spread. Mixing in another lab's model protects a run. | Two hook denials, both followed by clean handoffs. One clean mixed-model run. Forked rewriter validated offline (`6.1`+`6.2-sol`) and in live Pi with 100% prefix cache hits ([forked-rewriter.md](forked-rewriter.md)); long-run spread (`L5`) untested. |
+| **F** | **Harm.** Intent fails to carry forward and work drifts; shorthand is a suspected tell, not an established cause. | First direct evidence of comprehension harm in [S3](s3-reading-test.md): on hard `[unclear:]` handoffs, plain rewrites cut errors for both Sol (`1.90 → 1.40`, `5–2`) and Opus (`2.10 → 1.70`, `8–2`). The [intent-drift case](daydream-intent-drift.md) documents policy persistence and the operator's strategic-intent concern, not a demonstrated objective-displacement mechanism; controlled long-run attribution (`L4`) remains untested. |
+| **G** | **Remedies.** A rebuke at the moment of writing resets a thread. Rewriting flagged messages before they are sent stops the spread. Mixing in another lab's model protects a run. | Two hook denials, both followed by clean handoffs. One clean mixed-model run. Forked rewriter validated offline (`6.1`+`6.2-sol`) and in live Pi with 100% prefix cache hits ([forked-rewriter.md](forked-rewriter.md)). The [intent-drift case](daydream-intent-drift.md) observes active rewriting and one offline reflection retaining a reviewed policy; it does not measure strategic efficacy or establish remedy failure against a control. Long-run spread prevention (`L5`) remains untested. |
 
 **`atelier` is a remedy already in place, which is why harm is hard to see.**
 It keeps state in records instead of handoffs and refuses to close an item

@@ -174,6 +174,23 @@ Then output ONLY the edited handoff inside <rewritten>...</rewritten> tags.
   collapses harder in execution mode, its Analysis-Mode editing basin is
   intact and slightly tighter than `6.1-sol`'s.
 
+## Later case: readability does not establish intent preservation
+
+The [intent-drift case log](daydream-intent-drift.md) records active rewriting
+in a real mission and an offline native-context reflection that retained a
+scoped, independently approved failure policy while recommending broader
+diagnosis. The live lead had also begun a shared investigation before the
+operator changed that policy.
+
+The operator interpreted the pattern as strategic intent being displaced by
+tactical preservation rules. The case does not establish that causal link,
+that a particular rewrite deleted an objective, or that the remedy failed
+against a comparable no-rewriter run. It identifies a validation gap alongside
+this study's narrower readability and cache results: the installed `v4` wording
+emphasizes the immediate ask and needed constraints, not an explicit distinction
+between the user's objective and the sender's chosen means. A proposed prompt
+revision remains untested.
+
 ## Limits
 
 - Small, hand-stratified sample (`n = 12`); this validates the rewriter design
