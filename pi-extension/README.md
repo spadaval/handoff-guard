@@ -8,13 +8,29 @@ handoff it:
 1. Asks the compiled `handoff-guard` whether the message would be blocked.
 2. If the message is flagged, or is 400 characters or longer, asks the sender's
    own model to edit it, in one extra model call that continues the sender's
-   conversation. The editor prompt is `v4` from
-   [the rewriter experiment](../docs/experiments/forked-rewriter.md).
+   conversation. The current intent-first prompt is `v5`, documented in
+   [the prompt revision](../docs/experiments/intent-first-rewriter.md).
 3. Sends the edited text to the recipient, and shows the sender the edited text
    in place of its draft from then on, so the sender does not copy its own
    shorthand in later messages.
 4. Blocks the handoff with the guard's usual explanation if it is flagged and
    could not be rewritten into something that passes.
+
+## Editor prompt
+
+The editing instruction is:
+
+> Make clear what we’re trying to achieve and why. Give the recipient what they
+> need to move it forward. Preserve real requirements, but don’t turn our
+> current approach into one.
+
+The editor-mode switch and `<rewritten>` response wrapper remain; preparatory
+bullets are no longer requested. This is a prompt change, not a demonstrated
+improvement in recipient decisions. Earlier `v4` results remain historical.
+
+New Pi sessions load the change. Use `/reload` to update an existing session
+when it is safe to do so; editing the file does not hot-replace a running
+extension. No T3 server restart is required.
 
 ## Install
 
@@ -118,6 +134,9 @@ Code's tools that records what is delivered. It makes no remote model requests
 and does not read or change your Pi settings. The scenarios are `rewrite`,
 `length`, `block`, `rewrite-fails`, `recheck-fails`, `observe`, `resume`, `tree`
 and `codemode`. They do not cover a real compaction or Pi's idle cache refresh.
+
+The fixture checks the exact editor prompt sent to the model. Scripted answers
+verify delivery mechanics, not semantic editing quality or intent preservation.
 
 The test does not run the real T3 Code server. T3 Code registers its tools in
 Pi as `mcp__t3-code__<tool>`, which is what the stand-in uses. After installing,

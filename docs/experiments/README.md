@@ -11,7 +11,7 @@ Each write-up's raw data (sessions, transcripts, scripts as run and model
 outputs) is in the ignored `data/experiments/<name>/`, named after the
 write-up. None of it is in Git.
 
-Last updated 2026-11-30.
+Last updated 2026-12-01.
 
 ## Contents
 
@@ -25,6 +25,10 @@ Last updated 2026-11-30.
   Sol's shorthand before designing a harder long-run task.
 - [evidence.md](evidence.md) — provisional observational figures from the
   2,920-handoff Sol corpus, grouped by claim.
+- **Prompt revisions:**
+  - [intent-first-rewriter.md](intent-first-rewriter.md) — current `v5` prompt:
+    objective and purpose rather than a next-step checklist; semantic benefit
+    remains unvalidated.
 - **Case logs:**
   - [daydream-intent-drift.md](daydream-intent-drift.md) — a real mission with
     active rewriting and policy persistence; the operator's intent-loss

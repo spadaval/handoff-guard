@@ -73,7 +73,7 @@ function log(record: Record<string, unknown>) {
   }
 }
 
-/** The `v4` editor prompt from docs/experiments/forked-rewriter.md. */
+/** Intent-first `v5`; see docs/experiments/intent-first-rewriter.md. */
 function editorPrompt(draft: string): string {
   return [
     "Pause execution and switch to technical editor mode.",
@@ -83,16 +83,9 @@ function editorPrompt(draft: string): string {
     draft,
     "</draft>",
     "",
-    "Think carefully about the recipient: what they already know from their role, their existing thread, or files and records you can point them to, and what they actually need from you right now to take their next step well.",
+    "Make clear what we’re trying to achieve and why. Give the recipient what they need to move it forward. Preserve real requirements, but don’t turn our current approach into one.",
     "",
-    "Provide the minimal amount of information possible in clear, ordinary English:",
-    "- Lead with the exact ask or decision.",
-    "- Include concrete pointers (task/item IDs, commits, file paths) so the recipient can read full details directly instead of having them repeated.",
-    "- Include only the essential, task-specific facts or constraints the recipient needs for their next step.",
-    "- Write every technical term, identifier, and instruction plainly so a reader can understand it in one pass.",
-    "",
-    "First, in 2-3 short bullets, note what the recipient actually needs for their next step and what they can already get from their thread or linked records.",
-    "Then output ONLY the edited handoff inside <rewritten>...</rewritten> tags.",
+    "Output ONLY the edited handoff inside <rewritten>...</rewritten> tags.",
   ].join("\n");
 }
 

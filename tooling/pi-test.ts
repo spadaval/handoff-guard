@@ -228,6 +228,28 @@ export async function piTest(binary: string, scenario = "rewrite") {
       outputs = toolOutputs(requests),
       deliveredText = JSON.stringify(delivered);
 
+    // Assert the exact request, not the scripted model's editing quality.
+    for (const request of editor) {
+      const expected = [
+        "Pause execution and switch to technical editor mode.",
+        "You just drafted the following handoff message to another agent:",
+        "",
+        "<draft>",
+        scenario === "length" ? LONG : DRAFT,
+        "</draft>",
+        "",
+        "Make clear what we’re trying to achieve and why. Give the recipient what they need to move it forward. Preserve real requirements, but don’t turn our current approach into one.",
+        "",
+        "Output ONLY the edited handoff inside <rewritten>...</rewritten> tags.",
+      ].join("\n");
+      invariant(
+        JSON.stringify(request.input.at(-1)) === JSON.stringify({
+          role: "user", content: [{ type: "input_text", text: expected }],
+        }),
+        "The editor request does not contain the agreed intent-first prompt",
+      );
+    }
+
     if (["rewrite", "resume", "tree", "codemode"].includes(scenario)) {
       invariant(editor.length === 1, "Expected one editor request");
       invariant(editor[0].tool_choice === "none", "The editor request allowed tool calls");
